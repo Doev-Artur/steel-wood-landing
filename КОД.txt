@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEEL & WOOD – Столы на заказ</title>
+  <style>
+    /* ===== CSS ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { line-height: 1.6; background-color: #f5f5f5; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+
+    /* Header / Hero */
+    header { background: url('https://images.unsplash.com/photo-1580584126796-0c2a7b1b6e15?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+    header h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    header p { font-size: 1.3rem; margin-bottom: 2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+    .btn { display: inline-block; background: #f4a261; color: #fff; padding: 12px 25px; margin: 5px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    .btn:hover { background: #e76f51; }
+
+    /* Section styles */
+    section { padding: 60px 0; background-color: #f5f5f5; }
+    h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: #333; }
+
+    /* Catalog */
+    .catalog { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+    .card { background: #fff; border-radius: 10px; overflow: hidden; width: 300px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card h3 { margin: 15px 0 10px; }
+    .card p { margin-bottom: 10px; color: #666; }
+    .card .btn { margin-bottom: 20px; }
+
+    /* Advantages */
+    .advantages { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .advantage { background: #fff; padding: 20px; border-radius: 10px; width: 250px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+
+    /* Form */
+    .form-container { background: #fff; padding: 30px; border-radius: 10px; max-width: 500px; margin: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .form-container input, .form-container textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .form-container button { width: 100%; }
+
+    /* Contacts */
+    .contacts { text-align: center; }
+    .contacts p { margin: 10px 0; font-size: 1.2rem; }
+    .contact-btn { display: inline-block; margin: 5px; }
+
+    /* Footer */
+    footer { background: #333; color: #fff; text-align: center; padding: 20px 0; }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      .catalog, .advantages { flex-direction: column; align-items: center; }
+      header h1 { font-size: 2.2rem; }
+      header p { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header / Hero ===== -->
+  <header>
+    <div>
+      <h1>Столы из металла и дерева</h1>
+      <p>Стильные столы на заказ. Доставка по всей России.</p>
+      <button class="btn" onclick="openForm()">Оставить заявку</button>
+      <a href="#catalog" class="btn">Смотреть каталог</a>
+    </div>
+  </header>
+
+  <!-- ===== Catalog ===== -->
+  <section id="catalog">
+    <h2>Каталог столов</h2>
+    <div class="catalog container">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1607082348698-1d7aa3b5f58e?auto=format&fit=crop&w=600&q=80" alt="Loft Metal">
+        <h3>Loft Metal</h3>
+        <p>Лофт</p>
+        <p>от 15 000 ₽</p>
+        <button class="btn" onclick="openForm()">Заказать</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1598300050987-7ff7fc53b37b?auto=format&fit=crop&w=600&q=80" alt="Minimal Wood">
+        <h3>Minimal Wood</h3>
+        <p>Минимализм</p>
+        <p>от 12 000 ₽</p>
+        <button class="btn" onclick="openForm()">Заказать</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1580933014472-127d12b9f3e1?auto=format&fit=crop&w=600&q=80" alt="Industrial">
+        <h3>Industrial</h3>
+        <p>Индастриал</p>
+        <p>от 18 000 ₽</p>
+        <button class="btn" onclick="openForm()">Заказать</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Advantages ===== -->
+  <section>
+    <h2>Почему выбирают нас</h2>
+    <div class="advantages container">
+      <div class="advantage">Прочный металлический каркас</div>
+      <div class="advantage">Натуральная деревянная столешница</div>
+      <div class="advantage">Индивидуальные размеры</div>
+      <div class="advantage">Доставка по всей России</div>
+      <div class="advantage">Современный дизайн</div>
+    </div>
+  </section>
+
+  <!-- ===== Form ===== -->
+  <section>
+    <h2>Оставьте заявку</h2>
+    <div class="form-container" id="formContainer" style="display:none;">
+      <input type="text" id="name" placeholder="Имя" required>
+      <input type="tel" id="phone" placeholder="Телефон" required>
+      <textarea id="comment" placeholder="Комментарий"></textarea>
+      <button class="btn" onclick="submitForm()">Получить расчёт стоимости</button>
+    </div>
+  </section>
+
+  <!-- ===== Contacts ===== -->
+  <section class="contacts">
+    <h2>Контакты</h2>
+    <p>+7 (918) 829-99-53</p>
+    <p>+7 (918) 839-31-39 (WhatsApp / Telegram)</p>
+    <div>
+      <a href="https://wa.me/79188393139" target="_blank" class="btn contact-btn">WhatsApp</a>
+      <a href="https://t.me/+79188393139" target="_blank" class="btn contact-btn">Telegram</a>
+      <a href="tel:+79188299953" class="btn contact-btn">Позвонить</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    © 2026 STEEL & WOOD. Все права защищены.
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script>
+    function openForm() {
+      document.getElementById('formContainer').style.display = 'block';
+      window.scrollTo({ top: document.getElementById('formContainer').offsetTop - 50, behavior: 'smooth' });
+    }
+
+    function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const comment = document.getElementById('comment').value.trim();
+      if(name === '' || phone === '') {
+        alert('Пожалуйста, заполните имя и телефон.');
+        return;
+      }
+      alert('Спасибо! Ваша заявка отправлена.\nМы свяжемся с вами в ближайшее время.');
+      document.getElementById('name').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('comment').value = '';
+    }
+  </script>
+</body>
+</html>
